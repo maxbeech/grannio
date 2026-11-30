@@ -1710,3 +1710,104 @@ const NOV_16_2026_POSTS: Post[] = [
   },
 ];
 POSTS.push(...NOV_16_2026_POSTS);
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Week of 2026-11-30: does an ADU add value, worked through the income engine (lib/income.ts)
+// ──────────────────────────────────────────────────────────────────────────────
+const NOV_30_2026_POSTS: Post[] = [
+  {
+    slug: "does-an-adu-add-value-to-your-home",
+    image: "/blog/adu-rental-income-and-roi.jpg",
+    imageAlt: "Modest detached backyard unit beside a family home, representing the question of whether an ADU adds value",
+    title: "Does an ADU Add Value to Your Home? Appraisal vs Rental Return",
+    description:
+      "Does an ADU add value to your home? Learn how appraisers treat a permitted unit, why rental return is a separate question, and the numbers for a 500 sq ft detached unit.",
+    keyword: "does an adu add value to your home",
+    supportingKeywords: [
+      "does an adu increase home value",
+      "adu appraisal value",
+      "does a guest house increase home value",
+      "adu resale value",
+      "adu property value",
+      "accessory dwelling unit appraisal",
+    ],
+    category: "Academy",
+    date: "2026-11-30",
+    readingMinutes: 7,
+    sources: [
+      {
+        name: "Freddie Mac, A Practical Guide to Appraising Accessory Dwelling Units (ADUs)",
+        href: "https://sf.freddiemac.com/articles/insights/a-practical-guide-to-appraising-accessory-dwelling-units-adus",
+        note: "Lender-side appraisal guidance on how a compliant ADU should be considered, and on comparable sales with an ADU. Read the current version before relying on any detail.",
+      },
+      {
+        name: "Fannie Mae, Accessory Dwelling Units (ADUs) mortgage product guidance",
+        href: "https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/accessory-dwelling-units",
+        note: "Fannie Mae's product page on ADU eligibility for financing. Updates to its eligibility criteria have been published since, so check the current text.",
+      },
+      {
+        name: "Fannie Mae Selling Guide, B2-3-04 Special Property Eligibility Considerations",
+        href: "https://selling-guide.fanniemae.com/sel/b2-3-04/special-property-eligibility-considerations",
+        note: "Source for the conditions on one ADU per parcel, its subordinate size and the required facilities. The Selling Guide governs over any summary.",
+      },
+      {
+        name: "Appraisal Institute, Valuation Overview of Accessory Dwelling Units",
+        href: "https://www.appraisalinstitute.org/education/search/valuation-overview-of-accessory-dwelling-units/526278",
+        note: "Seminar listing covering the valuation approaches and contributory value for ADUs. The public listing does not contain the full guidance, so treat it as a pointer to the professional framework.",
+      },
+    ],
+    blocks: [
+      { type: "p", text: "Does an ADU add value to your home? Usually it can, but the honest answer has two parts that people tend to blur. One is what an appraiser credits when the unit is legal and documented. The other is what the unit earns as a rental. This guide separates the two, runs the rental arithmetic through Grannio's own income estimator for a 500 sq ft detached unit in Texas and California, and lists what to check before you assume the build pays for itself." },
+      { type: "h2", text: "The short answer: value is an appraisal, not a formula" },
+      { type: "p", text: "An ADU can raise a home's appraised value when it is permitted, complies with local rules and is supported by comparable sales. The amount of the uplift is an appraiser's opinion, not the build cost and not a rule of thumb. Rental return is a separate measure. Our estimator suggests a gross yield of about 9% on a 500 sq ft detached unit in both Texas and California, before operating costs and loan payments. Treat that as planning evidence, not a forecast of resale value." },
+      { type: "h2", text: "Why an appraiser's view differs from the rental view" },
+      { type: "p", text: "Appraised value asks what a buyer would pay for the whole property, given sales of similar homes nearby. A rental model asks what the unit earns each year against what it cost. A unit can earn a sound yield and still add less to the appraisal than you spent, or the reverse. Keep the two answers in separate lines of your decision file so one does not quietly stand in for the other." },
+      { type: "ul", items: [
+        "Will an appraiser credit the unit? Ask a licensed appraiser how they would find comparable sales with an ADU in your area.",
+        "Does the rent pay back the build over time? That is your cash-flow model, with verified comparable rents and an operating-cost allowance.",
+        "Will a lender count the unit? That depends on the lender's own guidelines and the wording of the appraisal report.",
+        "Does an unpermitted unit add value? Commentary on lending policy suggests little or no credit for an illegal unit, so check the permit history first.",
+      ]},
+      { type: "cta", text: "Compare the ROI model for a rental unit", href: "/blog/adu-roi-calculator-guide" },
+      { type: "h2", text: "Permits decide whether the value counts" },
+      { type: "p", text: "The appraisal turns on whether the unit is legal. Freddie Mac's practical guide to appraising ADUs asks appraisers to take account of a unit that complies with zoning and land-use rules, and to look for comparable sales involving an ADU rather than ignoring the unit. Where a unit is not compliant, the appraiser treats it differently, and the credit can fall sharply. The permit file is therefore part of the value, not a formality that follows it." },
+      { type: "ul", items: [
+        "Ask the building department for the permit and final inspection record, not just a verbal yes.",
+        "Keep the approved plans and the certificate of occupancy with the house file.",
+        "Expect the appraiser to ask about the unit's floor area, kitchen, bathroom and whether it is legal rental space.",
+      ]},
+      { type: "cta", text: "Check the permit route for your city", href: "/blog/adu-permit-process" },
+      { type: "h2", text: "What lending rules add to the picture" },
+      { type: "p", text: "If you ever refinance with a conventional mortgage, the unit matters to the lender as well. Fannie Mae's Selling Guide treats an ADU as additional living space on the same parcel as a one-unit primary dwelling, with living, sleeping, cooking and bathroom facilities. It allows one ADU per parcel and requires the unit to be smaller than the main home. Its appraisal guidance says an appraisal should describe an accessory unit that is present. The practical lesson is to record the unit as it exists on paper, not as a room that was added quietly." },
+      { type: "h2", text: "Running the numbers from Grannio's estimator" },
+      { type: "p", text: "Grannio's income estimator sets monthly rent from a national band of $1.60 to $2.60 per sq ft, scaled by each state's cost index and damped for size, so a 500 sq ft unit in Texas comes out at $775 to $1,275 a month. It then applies a 7% vacancy allowance and divides the build midpoint by net rent to give a simple payback. The build midpoints below are the engine's detached figures for 500 sq ft, the same ones used in our junior ADU worked example. The table shows the output for each state." },
+      { type: "table", caption: "Estimator output for a 500 sq ft detached ADU (planning figures, before operating costs and loans)", headers: ["Scenario", "Build midpoint", "Monthly rent midpoint", "Annual net rent after 7% vacancy", "Gross yield", "Simple payback"], rows: [
+        ["Texas, index 0.92", "$133,500", "$1,025", "$11,439", "9.2%", "11.7 years"],
+        ["California, index 1.25", "$181,500", "$1,400", "$15,624", "9.3%", "11.6 years"],
+      ]},
+      { type: "p", text: "The two states land almost on the same yield. The cost index raises both the build and the rent in California, so the ratio barely moves. The payback is therefore the most optimistic version of the sum: it does not subtract repairs, insurance, utilities, management or loan payments, and it uses a midpoint rent that a real tenancy may not achieve. The estimator also does not estimate appraisal uplift at all. That number has to come from an appraiser." },
+      { type: "h2", text: "What the estimate cannot tell you" },
+      { type: "p", text: "A rental yield answers one question and a value uplift answers another. If the appraiser credits the full build cost, the value case and the rental case both look sound. If the appraiser credits only part of it, the rental case may still work while the value case does not. Owners who plan to sell soon should weigh that gap heavily, because they will realise the appraisal, not the yield." },
+      { type: "cta", text: "See how rent and cost combine in the income model", href: "/blog/adu-rental-income-and-roi" },
+      { type: "h2", text: "Checks to make before you rely on the value" },
+      { type: "ul", items: [
+        "Confirm the permit history and final inspection for the unit before any design decision.",
+        "Ask a local appraiser how they would find comparable sales for a unit of your size and type.",
+        "Model rent with verified comparables, a vacancy allowance and real operating costs.",
+        "Run the loan payment alongside the rent, so the cash flow, not just the payback, is visible.",
+      ]},
+      { type: "h2", text: "A worked planning example" },
+      { type: "p", text: "A homeowner in California is weighing a 500 sq ft detached unit at the engine's $181,500 midpoint. The estimator's $1,400 monthly rent midpoint gives a gross yield of about 9.3% and a simple payback of about 11.6 years, before costs and loans. Those figures say the unit can earn its cost back within a decade on paper. They say nothing about whether an appraiser will add $181,500 to the house. If the appraiser credits only part of the cost, the homeowner has a rental case that may work and a value case that does not, and should decide on that basis." },
+      { type: "h2", text: "What to do next" },
+      { type: "p", text: "Get the permit history for the lot, ask a local appraiser how comparable ADU sales are handled in your area, and run the rent through your own operating costs and loan before you treat the payback as real." },
+      { type: "cta", text: "Estimate your ADU cost and rent range", href: "/" },
+    ],
+    faq: [
+      { q: "Does an ADU always increase property value?", a: "No. The uplift depends on whether the unit is permitted, what comparable sales exist locally and what the appraiser credits. Ask for an appraiser's view on your property rather than relying on a general figure." },
+      { q: "Is rental income the same as added value?", a: "No. Rental income measures what the unit earns each year against its cost. Appraised value is an appraiser's opinion of the whole property, based on comparable sales." },
+      { q: "Does an unpermitted ADU add value?", a: "It may add little or nothing to an appraisal, and it can complicate a sale or refinance. Check the permit history and speak to the local authority before assuming any credit." },
+      { q: "Will Fannie Mae count an ADU when I refinance?", a: "Fannie Mae's Selling Guide sets eligibility conditions, including one ADU per parcel and a size smaller than the main home. Ask your lender how its current guidelines apply to your property." },
+    ],
+  },
+];
+POSTS.push(...NOV_30_2026_POSTS);
