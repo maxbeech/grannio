@@ -67,25 +67,32 @@ async function handlePaidSession(session: Stripe.Checkout.Session, supabase: Sup
     typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id;
 
   if (supabase) {
-    const { data: existing } = await supabase
+    const { data: existing, error: lookupError } = await supabase
       .from("report_orders")
       .select("id, status")
       .eq("stripe_session_id", session.id)
       .maybeSingle();
+    // Without the lookup we cannot tell a redelivery from a first delivery, so refuse to
+    // email. Throwing returns 500, which makes Stripe redeliver the event later.
+    if (lookupError) {
+      captureServerError(lookupError, { scope: "api/webhooks/stripe", step: "lookup_order", sessionId: session.id });
+      throw lookupError;
+    }
 
     // Stripe retries webhook delivery — if we already marked this session paid, the lead
     // and emails already went out, so stop here instead of sending them again.
     if (existing?.status === "paid") return;
 
     if (existing) {
-      await supabase
+      const { error } = await supabase
         .from("report_orders")
         .update({ status: "paid", paid_at: new Date().toISOString(), stripe_payment_intent_id: paymentIntentId || null })
         .eq("id", existing.id);
+      if (error) captureServerError(error, { scope: "api/webhooks/stripe", step: "mark_order_paid", sessionId: session.id });
     } else {
       // The pending insert in /api/checkout/report must have failed — recover the order
       // from Stripe's own session data so a real payment is never silently unrecorded.
-      await supabase.from("report_orders").insert({
+      const { error } = await supabase.from("report_orders").insert({
         stripe_session_id: session.id,
         stripe_payment_intent_id: paymentIntentId || null,
         status: "paid",
@@ -99,9 +106,10 @@ async function handlePaidSession(session: Stripe.Checkout.Session, supabase: Sup
         source_path: metadata.sourcePath || null,
         paid_at: new Date().toISOString(),
       });
+      if (error) captureServerError(error, { scope: "api/webhooks/stripe", step: "recover_paid_order", sessionId: session.id });
     }
 
-    const { data: lead } = await supabase
+    const { data: lead, error: leadError } = await supabase
       .from("leads")
       .insert({
         kind: "report",
@@ -115,9 +123,11 @@ async function handlePaidSession(session: Stripe.Checkout.Session, supabase: Sup
       })
       .select("id")
       .maybeSingle();
+    if (leadError) captureServerError(leadError, { scope: "api/webhooks/stripe", step: "insert_lead", sessionId: session.id });
 
     if (lead?.id) {
-      await supabase.from("report_orders").update({ lead_id: lead.id }).eq("stripe_session_id", session.id);
+      const { error } = await supabase.from("report_orders").update({ lead_id: lead.id }).eq("stripe_session_id", session.id);
+      if (error) captureServerError(error, { scope: "api/webhooks/stripe", step: "link_lead", sessionId: session.id });
     }
   } else {
     captureServerMessage("Supabase not configured: paid report order not persisted", { scope: "api/webhooks/stripe", step: "persist_order", sessionId: session.id });

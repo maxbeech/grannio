@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site";
-import { captureServerError } from "@/lib/observability";
+import { captureServerError, captureServerMessage } from "@/lib/observability";
 import { isValidEmail } from "@/lib/lead";
 import { getStripe, REPORT_PRICE_CENTS, REPORT_PRICE_CURRENCY } from "@/lib/stripe";
 import { prepareReportCheckout } from "@/lib/report-checkout-gate";
@@ -48,6 +48,9 @@ export async function POST(request: Request) {
 
   const supabase = await getSupabaseAdmin();
   if (!supabase) {
+    // Checkout refuses to start without the order table, so every purchase attempt is
+    // blocked while this is unset. Report each one: a silent 503 looks like no demand.
+    captureServerMessage("Report checkout blocked: Supabase is not configured", { scope: "api/checkout/report", step: "config" });
     return NextResponse.json(
       { ok: false, error: "Report checkout isn't connected yet — please email us directly." },
       { status: 503 }

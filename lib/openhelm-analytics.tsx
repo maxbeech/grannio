@@ -53,6 +53,9 @@ import { Suspense, useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { USER_PROPERTY_PLAN, USER_PROPERTY_REF, type AnalyticsPlan } from "./openhelm-analytics-mp";
+import { ANALYTICS_CONSENT_KEY, hasAnalyticsConsent } from "./analytics-consent";
+import { testUserProperty } from "./analytics-identity";
+import { captureClientMessage } from "./observability";
 
 export { userRefFor, type AnalyticsPlan } from "./openhelm-analytics-mp";
 
@@ -67,7 +70,8 @@ type GtagArgs =
   | ["config", string, Record<string, unknown>?]
   | ["event", string, Record<string, unknown>?]
   | ["set", Record<string, unknown>]
-  | ["set", "user_properties", Record<string, unknown>];
+  | ["set", "user_properties", Record<string, unknown>]
+  | ["consent", "update", Record<string, "granted" | "denied">];
 
 declare global {
   interface Window {
@@ -102,6 +106,7 @@ function pushCommand(..._command: GtagArgs): void {
 export function track(event: string, params: Record<string, unknown> = {}): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
+  if (!hasAnalyticsConsent(window.localStorage)) return false;
   pushCommand("event", event, params);
   return true;
 }
@@ -114,10 +119,15 @@ export function track(event: string, params: Record<string, unknown> = {}): bool
  * computed on the server so the raw id never reaches the browser. Respect the
  * product's consent rules: call it only where you'd send events.
  */
-export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPlan }): boolean {
+export function identify({ userRef, plan, authMetadata }: { userRef?: string; plan: AnalyticsPlan; authMetadata?: unknown }): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
-  pushCommand("set", "user_properties", { [USER_PROPERTY_REF]: userRef, [USER_PROPERTY_PLAN]: plan });
+  if (!hasAnalyticsConsent(window.localStorage)) return false;
+  pushCommand("set", "user_properties", {
+    ...(userRef ? { [USER_PROPERTY_REF]: userRef } : {}),
+    ...(testUserProperty(authMetadata) ? { oh_is_test: "true" } : {}),
+    [USER_PROPERTY_PLAN]: plan,
+  });
   return true;
 }
 
@@ -126,6 +136,7 @@ export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPl
 export function trackPageView(url: string): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
+  if (!hasAnalyticsConsent(window.localStorage)) return false;
   pushCommand("event", "page_view", {
     page_path: url,
     page_location: window.location.href,
@@ -152,6 +163,7 @@ function PageViews() {
     const url = current.pathname + current.search;
     if (lastSent.current === url) return;
     lastSent.current = url;
+    identify({ plan: "anonymous" });
     trackPageView(url);
   }, [pathname, searchParams]);
 
@@ -185,6 +197,7 @@ export function OpenHelmAnalytics() {
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`}
         strategy="afterInteractive"
+        onError={() => captureClientMessage("Google Analytics tag failed to load", { scope: "analytics/gtag", step: "script_load", code: "script_load_failed" })}
       />
       <Script id="openhelm-analytics-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
@@ -196,7 +209,7 @@ gtag('config', '${MEASUREMENT_ID}', { send_page_view: false });`}
       </Script>
       <Suspense fallback={null}>
         <PageViews />
-        <ActiveReturnTracker measurementId={MEASUREMENT_ID} />
+        <ActiveReturnTracker measurementId={MEASUREMENT_ID} consentStorageKey={ANALYTICS_CONSENT_KEY} beforeEvents={() => identify({ plan: "anonymous" })} />
       </Suspense>
     </>
   );

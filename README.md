@@ -141,17 +141,24 @@ npm run build    # static export of all programmatic pages
 ## Analytics
 
 GA4 through `lib/openhelm-analytics.tsx` (from the shared `openhelm-analytics` service). Unset
-`NEXT_PUBLIC_GA_MEASUREMENT_ID` means no script and no events. Custom events are typed in
-`lib/analytics-events.ts`; `purchase` is decided by `lib/analytics-purchase.ts` from the Stripe session
-the success page retrieves. There are no accounts, so no `oh_user_ref` is sent. Tests:
-`test/analytics.test.mts`, `test/analytics-track.test.mts`.
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` means no script and no events. The root layout's consent boundary
+loads the tag and sends events only after the visitor opts in; refusal and later revocation stop
+measurement. Custom events are typed in `lib/analytics-events.ts`; `purchase` is decided by
+`lib/analytics-purchase.ts` from the Stripe session the success page retrieves. Grannio has no
+accounts or internal user id, so consented visitors are identified only as `oh_plan=anonymous`;
+`oh_user_ref` and `oh_is_test` are not sent. The canonical active-return tracker emits
+`oh_first_visit` and `oh_active_return` after consent. Tests:
+`test/analytics.test.mts`, `test/analytics-track.test.mts`, `test/active-return.test.mts`,
+`test/analytics-failures.test.mts`.
 
 ## Error tracking and feedback
 
 Sentry project `grannio_web` (org `maxed-labs`) collects errors, logs and user feedback. Set `NEXT_PUBLIC_SENTRY_DSN`
 and `SENTRY_DSN` as Helm7 variables (see `.env.example`); without them nothing is reported and the feedback link says
 so. Everything sent passes through `lib/scrub.ts`. Server code reports problems with `captureServerError` from
-`lib/observability.ts`: pass ids, codes and counts only, never names, emails or free text.
+`lib/observability.ts`: pass ids, codes and counts only, never names, emails or free text. Browser code that fails before
+any response (a lead or checkout request that never reached the server) reports with `captureClientMessage` from the same
+module. Refusals for missing storage are reported as messages, and Stripe webhook persistence errors are reported per step.
 
 The Sentry scrubber (`lib/scrub.ts`) redacts secrets of any length, backs up to a clean boundary when it truncates, and fails closed; its regression tests are in `test/scrub-hardening.test.mts`.
 

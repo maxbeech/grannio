@@ -35,6 +35,7 @@ export async function POST(request: Request) {
   const supabase = await getSupabaseAdmin();
 
   if (!canEmail && !supabase) {
+    captureServerMessage("Lead refused: neither storage nor email is configured", { scope: "api/lead", step: "config", kind: payload.kind });
     return NextResponse.json(
       { ok: false, error: "Lead capture isn't connected yet — please email us directly." },
       { status: 503 }

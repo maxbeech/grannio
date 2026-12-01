@@ -11,6 +11,13 @@
 
 # Changelog
 
+## 2026-12-01: Consent-gated journey analytics
+
+- Added an explicit anonymous analytics choice; the Google tag and journey events remain off until consent and stop when consent is withdrawn.
+- Set `oh_plan=anonymous` before journey events. Grannio has no accounts or internal user id, so it sends no `oh_user_ref`; its auth cannot carry a test marker, so no `oh_is_test` is sent and the test-user dimension remains blank. A one-time paid report is not an active plan.
+- Kept the shared `active-return-v1` tracker, including its visible interaction, idle-session, three-hour, and seven-day contract. Added Sentry capture for tag loading and tracker failures.
+- Added consent, identity-marker, event-order, and failure-capture regression checks.
+
 ## 2026-11-10: Consolidate the two Washington ADU law guides
 
 - **Why.** Search Console showed `washington-adu-law-hb-1337` at 3 impressions (position 25) and `washington-state-adu-rules` at 51 impressions, both on the same Washington ADU law query. The lifecycle verdict was CONSOLIDATE.

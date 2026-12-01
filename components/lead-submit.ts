@@ -1,5 +1,6 @@
 import type { LeadPayload } from "@/lib/lead";
 import { analyticsFailureReason } from "@/lib/analytics-events";
+import { captureClientMessage } from "@/lib/observability";
 
 export interface SubmitResult {
   ok: boolean;
@@ -20,6 +21,9 @@ export async function submitLead(payload: Omit<LeadPayload, "kind"> & { kind: Le
     if (!res.ok) return { ok: false, error: data.error || "Something went wrong — please try again.", code: analyticsFailureReason(res.status) };
     return { ok: true };
   } catch {
+    // No response at all, so /api/lead never ran and cannot report it. Only network
+    // failures are reported here: 4xx is a visitor's input, 5xx is captured server-side.
+    captureClientMessage("Lead request failed before a response", { scope: "lead/submit", step: "fetch", kind: payload.kind, code: "network_error" });
     return { ok: false, error: "Network error — please check your connection and try again.", code: analyticsFailureReason(null) };
   }
 }

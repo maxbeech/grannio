@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import "./globals.css";
 import { site } from "@/lib/site";
-import { OpenHelmAnalytics } from "../lib/openhelm-analytics";
+import AnalyticsConsentBoundary from "@/components/AnalyticsConsentBoundary";
 import CheckoutCancelledTracker from "@/components/analytics/CheckoutCancelledTracker";
 import FeedbackButton from "@/components/FeedbackButton";
 
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <p className="mt-4 text-xs text-slate-500">© 2026 {site.name}. All rights reserved.</p>
           </div>
         </footer>
-        <OpenHelmAnalytics />
+        <AnalyticsConsentBoundary />
         <Suspense fallback={null}>
           <CheckoutCancelledTracker />
         </Suspense>

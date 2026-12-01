@@ -37,7 +37,7 @@ export interface AnalyticsEventMap {
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 
-/** Send a typed event. Returns whether it was recorded (false when GA is not configured). */
+/** Send a typed event. Returns false when GA is unset or consent has not been granted. */
 export function trackEvent<K extends AnalyticsEventName>(name: K, params: AnalyticsEventMap[K]): boolean {
   return track(name, params);
 }

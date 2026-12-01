@@ -2,6 +2,7 @@
 "use client";
 import { useEffect } from "react";
 import { observeActiveReturns } from "./analytics-return-browser";
+import { captureClientMessage } from "./observability";
 
 type AnalyticsWindow = Window & { dataLayer?: unknown[] };
 function queue(..._command: unknown[]): void {
@@ -12,17 +13,26 @@ function queue(..._command: unknown[]): void {
   target.dataLayer.push(arguments);
 }
 
-export function ActiveReturnTracker({ measurementId, consentStorageKey }: { measurementId: string; consentStorageKey?: string }) {
+export function ActiveReturnTracker({ measurementId, consentStorageKey, beforeEvents }: { measurementId: string; consentStorageKey?: string; beforeEvents: () => boolean }) {
   useEffect(() => {
     if (!measurementId) return;
-    try { return observeActiveReturns({
-      storage: window.localStorage, document, now: () => Date.now(),
-      consented: () => !consentStorageKey || window.localStorage.getItem(consentStorageKey) === "granted",
-      send: (event, params) => { queue("event", event, { ...params, send_to: measurementId }); return true; },
-      onError: error => console.error("[openhelm-analytics] Active return measurement failed", error),
-    }); } catch (error) {
+    try {
+      beforeEvents();
+      return observeActiveReturns({
+        storage: window.localStorage,
+        document,
+        now: () => Date.now(),
+        consented: () => !consentStorageKey || window.localStorage.getItem(consentStorageKey) === "granted",
+        send: (event, params) => { queue("event", event, { ...params, send_to: measurementId }); return true; },
+        onError: error => {
+          captureClientMessage("Active return measurement failed", { scope: "analytics/active-return", step: "browser_tracker", code: "tracker_error" });
+          console.error("[openhelm-analytics] Active return measurement failed", error);
+        },
+      });
+    } catch (error) {
+      captureClientMessage("Active return measurement could not start", { scope: "analytics/active-return", step: "browser_tracker_start", code: "tracker_start_failed" });
       console.error("[openhelm-analytics] Active return storage is unavailable", error);
     }
-  }, [measurementId, consentStorageKey]);
+  }, [measurementId, consentStorageKey, beforeEvents]);
   return null;
 }

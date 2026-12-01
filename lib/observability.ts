@@ -64,3 +64,6 @@ export function captureServerMessage(message: string, context: Context = {}): vo
   }
   console.warn(`[${scope}] Sentry not configured; message not reported:`, message);
 }
+
+/** A browser-side handled failure reported through the same Sentry SDK and scrubber. */
+export const captureClientMessage = captureServerMessage;

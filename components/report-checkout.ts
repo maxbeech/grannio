@@ -1,5 +1,6 @@
 import type { ReportCheckoutPayload } from "@/app/api/checkout/report/route";
 import { analyticsFailureReason } from "@/lib/analytics-events";
+import { captureClientMessage } from "@/lib/observability";
 
 export interface CheckoutResult {
   ok: boolean;
@@ -21,6 +22,9 @@ export async function submitReportCheckout(payload: ReportCheckoutPayload): Prom
     if (!res.ok) return { ok: false, error: data.error || "Something went wrong — please try again.", code: analyticsFailureReason(res.status) };
     return { ok: true, url: data.url };
   } catch {
+    // No response, so /api/checkout/report never ran and cannot report it. A stalled
+    // purchase must leave a trace: this is the one place it is visible.
+    captureClientMessage("Report checkout request failed before a response", { scope: "checkout/report-client", step: "fetch", code: "network_error" });
     return { ok: false, error: "Network error — please check your connection and try again.", code: analyticsFailureReason(null) };
   }
 }
