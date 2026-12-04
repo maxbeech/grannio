@@ -130,7 +130,7 @@ export default async function BlogPost({ params }: Props) {
       </nav>
       {post.category ? <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-emerald-700">{post.category}</p> : null}
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{post.title}</h1>
-      <p className="mt-2 text-sm text-slate-500">{post.readingMinutes} min read</p>
+      <p className="mt-2 text-sm text-slate-500">By the Grannio editorial team · {post.readingMinutes} min read</p>
       <div className="relative mt-6 h-64 w-full overflow-hidden rounded-2xl sm:h-96">
         <Image src={post.image} alt={post.imageAlt} fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" priority />
       </div>
