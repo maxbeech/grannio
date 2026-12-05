@@ -1,3 +1,7 @@
+## 2026-12-05 · Article byline and reading time
+
+- Keep the visible editorial byline and include each article's calculated reading time in its structured data.
+
 ## 2026-11-24: Refresh the ADU impact fees guide
 
 - **Why.** The weekly lifecycle pass gave `adu-impact-fees` a REFRESH verdict (23 impressions, position 16.2 over 90 days).
