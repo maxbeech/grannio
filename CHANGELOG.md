@@ -15,6 +15,12 @@
 
 # Changelog
 
+## 2026-12-08: Guide to ADUs built without a permit
+
+- Added `adu-without-permit`, covering the consequences of an unpermitted ADU, California's AB 2533 amnesty for units built before 1 January 2020, and a planning scope from the cost engine. The engine figures are full-conversion estimates, not legalisation quotes, and the post says so.
+- Sources are the Piedmont, Oakland, Hayward, HCD and Seattle pages. The FAQ, byline and reading time follow the existing guide template.
+- Tests: `test/content.test.mts` passes for the new post (2,455 checks, 0 failed); the full `npm test` chain passes.
+
 ## 2026-12-01: Consent-gated journey analytics
 
 - Added an explicit anonymous analytics choice; the Google tag and journey events remain off until consent and stop when consent is withdrawn.

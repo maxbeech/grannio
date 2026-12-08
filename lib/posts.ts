@@ -1811,3 +1811,106 @@ const NOV_30_2026_POSTS: Post[] = [
   },
 ];
 POSTS.push(...NOV_30_2026_POSTS);
+
+// Week of 2026-12-08: an unpermitted-ADU guide. It sets out what the California
+// AB 2533 amnesty covers and sizes a legalisation budget from the cost engine.
+// Legal points come from the cited city and state pages; the engine figures are
+// full-conversion planning estimates, not legalisation quotes.
+const DEC_08_2026_POSTS: Post[] = [
+  {
+    slug: "adu-without-permit",
+    image: "/blog/adu-permit-process.jpg",
+    imageAlt: "Building plans and permit paperwork laid out for an ADU project",
+    title: "ADU Without a Permit: What Happens and How to Fix It",
+    description:
+      "What happens if you build an ADU without a permit, how California's AB 2533 amnesty works for older units, and what legalising one may cost.",
+    keyword: "adu without permit",
+    supportingKeywords: [
+      "build an adu without a permit",
+      "unpermitted adu",
+      "illegal adu",
+      "adu without permit california",
+      "unpermitted adu legalization",
+      "adu amnesty program",
+      "ab 2533 adu",
+      "legalize unpermitted adu",
+    ],
+    category: "Academy",
+    date: "2026-12-08",
+    readingMinutes: 7,
+    sources: [
+      {
+        name: "City of Piedmont, Legalize an unpermitted accessory dwelling unit",
+        href: "https://piedmont.ca.gov/services/permits/ADU/legalize-unpermitted-adu",
+        note: "Explains that owners of qualifying units can apply for a permit without penalty, but the unit must still meet ADU building code requirements. Check the current page before applying.",
+      },
+      {
+        name: "City of Oakland, Legalize Your Unpermitted ADU or Junior ADU",
+        href: "https://www.oaklandca.gov/My-Household/Building-and-Remodeling/Homeowner-Projects-Permits/Legalize-Your-Unpermitted-Accessory-Dwelling-Unit-ADU-or-Junior-ADU-JADU",
+        note: "The city's own guidance on legalising unpermitted ADUs and JADUs, and why legalising protects the unit's value and safety.",
+      },
+      {
+        name: "City of Hayward, Assembly Bill 2533 ADU Amnesty Program",
+        href: "https://www.hayward-ca.gov/services/permits/ab-2533-amnesty-program",
+        note: "Lists the evidence a Hayward application asks for, including a licensed professional's letter, assessor records and escrow documents showing the construction date.",
+      },
+      {
+        name: "California HCD, Accessory Dwelling Units handbook update",
+        href: "https://www.hcd.ca.gov/sites/default/files/docs/policy-and-research/ADU-Handbook-Update.pdf",
+        note: "The state regulator's handbook on ADU rules. Read the current text directly before relying on any detail, as the handbook is updated.",
+      },
+      {
+        name: "City of Seattle, Illegal Living Units",
+        href: "https://www.seattle.gov/sdci/codes/common-code-questions/illegal-living-units",
+        note: "Outside California, Seattle's guidance states that a permit is needed when a dwelling unit is added to a building. Used here only to show that the rule differs by place.",
+      },
+    ],
+    blocks: [
+      { type: "p", text: "If you have already built an ADU without a permit, or you are weighing whether to skip the permit to save time and money, the question that matters is what happens next. The honest answer depends on where the unit is and when it was built. In California, a 2025 state amnesty changes the picture for older units. Almost everywhere else, an unpermitted unit stays a problem until someone brings it into compliance. This guide covers the consequences, the California route, and a planning figure from Grannio's own cost engine, so you can see what a legal fix might involve before you decide anything." },
+      { type: "h2", text: "What a permit is actually for" },
+      { type: "p", text: "A building permit is not paperwork for its own sake. It is the record that a unit meets the building code for structure, fire safety, electrical work and plumbing, and that local zoning was applied to it. A final inspection closes that record. Without it, the unit exists in the world but not in the city's files, and that gap shows up in three places: enforcement, sale or refinance, and insurance." },
+      { type: "p", text: "Enforcement usually starts with a complaint or an inspection triggered by another job on the property. Once a building department knows about the unit, it can require the work to be brought into compliance. The penalties vary by city, and the sources we checked did not describe a single consistent schedule of fines outside the programmes covered below." },
+      { type: "p", text: "Sale and refinance are where most owners first feel the problem. A buyer's lender or an appraiser will ask for the permit history, and a unit with no final inspection is hard to count toward the value. Insurance is the third risk. A claim involving an unpermitted room can be questioned by the insurer, so an owner should not assume that cover will extend to work that was never signed off." },
+      { type: "h2", text: "California's amnesty for older units" },
+      { type: "p", text: "California's Assembly Bill 2533, effective 1 January 2025, created an amnesty route for unpermitted ADUs and junior ADUs built before 1 January 2020. Several cities run the route under their own rules, and the state's position is that a local agency should not deny a permit for a qualifying unit on certain grounds. The route is not a blanket pardon, though. The unit still has to be made safe to the ADU building standard." },
+      { type: "p", text: "Piedmont's guidance says owners of qualifying units can apply for a permit without penalty, provided the unit meets the ADU building code. Berkeley's pilot runs from 2025 to 2028, is limited to single-family lots, and offers free, confidential consultations before anyone files. Hayward asks for a letter from a licensed professional, county assessor records, and escrow documents that show the unit's construction date. For a junior ADU, owner-occupancy documentation is also required. Each city publishes its own checklist, so the first step is to ask your building department which programme applies and what evidence it will accept." },
+      { type: "h2", text: "What the amnesty does not cover" },
+      { type: "ul", items: [
+        "Units built after 1 January 2020. These follow the ordinary permit route, with no amnesty shortcut.",
+        "Work that needs new code upgrades. Changes to existing unpermitted work must meet the current code, as San Diego's bulletin sets out for its own programme.",
+        "Units outside California. Seattle, for example, requires a permit when a dwelling unit is added to a building. Colorado runs its own legalisation outreach, but the programmes we found are local rather than statewide.",
+      ]},
+      { type: "cta", text: "Estimate the cost of a compliant unit", href: "/" },
+      { type: "h2", text: "What bringing an unpermitted unit into compliance costs" },
+      { type: "p", text: "The sources we searched did not give a dollar figure for legalisation, and a retrofit is not priced the same way as a new build. This guide therefore does not quote one. What Grannio's cost engine can do is size the scope. Its garage-conversion range is $120 to $220 per square foot nationally, the full cost of turning an existing garage into a living unit. Scaled to California's cost index of 1.25, and applied to a 400 sq ft unit, the engine produces the figures below. Read them as a ceiling for a conversion-scale job, not as a quote for legalising a unit that already stands." },
+      { type: "table", caption: "Grannio cost engine output, 400 sq ft garage conversion in California (planning figures)", headers: ["Figure", "Amount"], rows: [
+        ["Price per square foot, low to high", "$150 to $275"],
+        ["Turnkey cost, low", "$60,000"],
+        ["Turnkey cost, mid", "$85,000"],
+        ["Turnkey cost, high", "$110,000"],
+        ["Soft-cost slice at mid (design, permits, plan check, fees)", "$15,300"],
+      ]},
+      { type: "p", text: "Two points follow from that table. A legalisation job for a unit that already exists can cost less than a full conversion, because the walls, roof and foundation are in place. But the amnesty still requires the unit to meet current ADU building code, and the work needed to get there is what drives the bill. The soft-cost slice is the part to budget for first, since design and permit fees arrive before any construction starts." },
+      { type: "h2", text: "A worked example" },
+      { type: "p", text: "Take a homeowner in California with a 400 sq ft garage unit built in 2018, with no permit and no final inspection. The unit predates 1 January 2020, so the amnesty route applies in principle. Before any design work, the owner would need the documents the city asks for, which may include a licensed professional's letter and assessor records. The engine's mid figure of $85,000 describes a full conversion, not a retrofit, so it marks the outer bound of what a fully rebuilt unit would cost. What the inspection finds decides where the real bill falls between that bound and something much smaller. A few deficiencies point to a small job. A unit that fails across the board points toward the full figure. That range is what to take to a contractor, not a single guessed number." },
+      { type: "p", text: "The same owner should also check the build date with evidence rather than memory. If the unit was finished after 1 January 2020, the amnesty does not apply, and the route becomes a standard permit application with the full plan-check process. The date decides which path the owner is on, so it is worth settling before the budget is set." },
+      { type: "h2", text: "Options if your unit is unpermitted" },
+      { type: "ul", items: [
+        "Establish the build date. A unit completed before 1 January 2020 may qualify for the California amnesty. A later unit will follow the standard permit route.",
+        "Ask the building department for a pre-application conversation. Many cities, including Berkeley, offer free consultations before you file anything.",
+        "Commission a licensed professional to assess the existing work against the current code. Their findings set the scope, and the scope sets the price.",
+        "Budget the soft costs first. Design, permit and plan-check fees arrive before construction, so they need to be funded at the start.",
+      ]},
+      { type: "h2", text: "What to do next" },
+      { type: "p", text: "If the unit is already built and unpermitted, find its build date, then ask your local building department which route applies. If you have not built yet, the cheapest safe path is still the permit, because the permit is what makes the unit financeable, insurable and sellable later. Whichever route applies, get a written scope from a professional before committing money to the work." },
+      { type: "cta", text: "Work out a realistic budget for a compliant ADU", href: "/" },
+    ],
+    faq: [
+      { q: "Is it illegal to build an ADU without a permit?", a: "In general a permit is required before construction starts. The consequences depend on the city, and a building department can require the work to be brought into compliance. Check with your local authority for its own position." },
+      { q: "Does California's amnesty cover every unpermitted ADU?", a: "No. AB 2533 covers ADUs and junior ADUs built before 1 January 2020. Newer units follow the normal permit route, and each local programme sets its own evidence rules." },
+      { q: "Can an unpermitted ADU be financed?", a: "It can be harder. Lenders often ask for permit and final-inspection records, so an unpermitted unit may not count toward a loan. Ask your lender before you assume the unit is financeable." },
+      { q: "What does it cost to legalise an ADU?", a: "No published legalisation price was found in the sources checked, and a retrofit is priced differently from a new build. Use the cost engine's range only as a ceiling, and get local contractor quotes for the real scope." },
+    ],
+  },
+];
+POSTS.push(...DEC_08_2026_POSTS);
