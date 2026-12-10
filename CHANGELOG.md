@@ -2,6 +2,11 @@
 
 - Keep the visible editorial byline and include each article's calculated reading time in its structured data.
 
+
+## 2026-12-10
+
+- Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
 ## 2026-11-24: Refresh the ADU impact fees guide
 
 - **Why.** The weekly lifecycle pass gave `adu-impact-fees` a REFRESH verdict (23 impressions, position 16.2 over 90 days).
