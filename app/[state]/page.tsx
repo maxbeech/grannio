@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { guidesForState, nationalGuides } from "@/lib/post-links";
 import { notFound } from "next/navigation";
 import Calculator from "@/components/Calculator";
 import FinancingSection from "@/components/FinancingSection";
@@ -149,6 +150,15 @@ export default async function StatePage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <section>
+        <h2 className="text-2xl font-bold text-slate-900">ADU guides{guidesForState(s.slug).length > 0 ? ` for ${s.name}` : ""}</h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {[...guidesForState(s.slug), ...nationalGuides()].map((g) => (
+            <li key={g.slug}><Link href={`/blog/${g.slug}`} className="text-emerald-700 hover:underline">{g.title}</Link></li>
+          ))}
+        </ul>
+      </section>
 
       <p className="text-xs leading-relaxed text-slate-500">{site.disclaimer}</p>
     </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS, getPost, relatedPosts, type Block } from "@/lib/posts";
 import { breadcrumbLd } from "@/lib/seo";
+import { costPagesForPost, statesForPost } from "@/lib/post-links";
 import { site } from "@/lib/site";
 
 // ISR: prerendered at build and revalidated weekly (604800s) — keeps pages on
@@ -172,6 +173,20 @@ export default async function BlogPost({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      {(costPagesForPost(post).length > 0 || statesForPost(post).length > 0) ? (
+        <section className="mt-6" aria-label="Related calculators and state pages">
+          <h2 className="text-lg font-semibold text-slate-900">Prices and rules for your state</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {statesForPost(post).map((s) => (
+              <li key={s.slug}><Link href={`/${s.slug}`} className="rounded-full bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{s.name} ADU rules and cost</Link></li>
+            ))}
+            {costPagesForPost(post).map((c) => (
+              <li key={c.slug}><Link href={`/cost/${c.slug}`} className="rounded-full bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{c.label} cost by state</Link></li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <p className="mt-6 text-xs leading-relaxed text-slate-500">{site.disclaimer}</p>
     </article>

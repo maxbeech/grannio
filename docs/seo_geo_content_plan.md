@@ -87,10 +87,21 @@ Every other researched keyword, grouped by parent pillar. Within each cluster, o
 
 **E. Plans & design** (parent: adu plans): accessory dwelling unit plans (4,950 / HIGH), adu designs (2,108 / HIGH), adu floor plans (1,817 / HIGH), guest house plans (886 / HIGH), adu design ideas (573 / HIGH), mother in law suite plans (768 / HIGH), garage adu plans (502 / HIGH), adu layout (282 / HIGH), adu blueprints (235 / HIGH), adu plans california (233 / HIGH), adu construction plans (184 / HIGH).
 
-**F. Junior ADU, JADU** (parent: what is an adu): junior adu requirements (50 / LOW), jr adu requirements (50 / LOW), jadu requirements (28 / LOW), jadu owner occupancy (13 / LOW), junior adu size (11 / LOW), adu and jadu (20 / LOW), jadu and adu (10 / LOW).
+**F. Junior ADU, JADU** (parent: what is an adu): jadu (8,100 / LOW, ambiguous: Jadu is also a software brand, so treat as a signal not a target), junior adu (590 / LOW), jadu vs adu (480 / LOW), what is a jadu (320 / LOW), jadu meaning (260 / LOW), junior adu requirements (50 / LOW), jr adu requirements (50 / LOW), jadu requirements (28 / LOW), jadu owner occupancy (13 / LOW), junior adu size (11 / LOW), adu and jadu (20 / LOW), jadu and adu (10 / LOW).
 
 **G. Synonyms & adjacent dwellings** (parent: what is an adu): guest house cost (56 / LOW), two on a lot (unverified). Use these to broaden entity recognition, but always tie the copy back to "ADU".
 
 ---
 
 A brief is signed off once it names its keyword, the entity it claims, and at least three connected entities. Get the context sitting in the right place and the rankings, and the AI citations, take care of themselves.
+
+## Addendum, 2026-12-11: Search Console corrections (90 days)
+
+Keyword Planner pulled 11 Dec 2026, US. Search Console shows 23 clicks on the whole site in 90 days; almost every guide sits at position 40 to 90, so internal links and thin-page fixes matter more than titles.
+
+- **adu-vs-jadu rewritten (was about 350 words, and stale on owner-occupancy).** It is the best-served unmet demand: 750 impressions at position 74 across `jadu`, `adu vs jadu`, `jadu vs adu`, `junior adu vs adu`, `what is a jadu`, `jadu meaning`. Now carries a definition, comparison table, the 2026 owner-occupancy wording and an FAQ, with links to `junior-adu-requirements` and the JADU cost page. Title retargeted to the "what is" intent.
+- **garage-to-adu-conversion-cost** and `/cost/garage-conversion` both rank at 70 to 90 for `garage conversion adu cost` (260/mo) and `adu garage conversion cost` (390/mo, falling from 720 in spring). One owns the guide intent, one the by-state table; they now cross-link from the guide page and from the state pages.
+- **State pages** previously linked to no guides. Each now lists its own state guides (when they exist) plus five national guides.
+- **Guides** now link to their state page and matching cost-by-type pages, from `lib/post-links.ts`.
+- **adu-building-codes** retitled shorter (page is at position 9.6 with 65 impressions and no clicks).
+- **Hold:** state pages for non-statewide states are `noindex` since 21 Sep; their Search Console impressions (Arizona 323, New Hampshire 160, Washington 140) date from before that or from the 12 statewide states only. Do not read them as current demand.

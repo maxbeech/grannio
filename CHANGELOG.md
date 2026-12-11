@@ -1,3 +1,7 @@
+## 2026-12-11: Links and keyword sweep
+
+- State pages now list their own ADU guides plus five national guides, and every guide links to its state page and matching cost-by-type pages (`lib/post-links.ts`). `adu-vs-jadu` rewritten with a definition, comparison table and FAQ for the JADU queries Search Console shows. Plan and consolidation proposals: `docs/seo_geo_content_plan.md`, `docs/link-keyword-sweep-2026-12-11.md`.
+
 ## 2026-12-05 · Article byline and reading time
 
 - Keep the visible editorial byline and include each article's calculated reading time in its structured data.
