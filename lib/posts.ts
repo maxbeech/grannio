@@ -292,6 +292,7 @@ export const POSTS: Post[] = [
       ]},
       { type: "h2", text: "What weakens it" },
       { type: "p", text: "Expensive custom detached builds in low-rent areas, high financing rates, and strict owner-occupancy or short-term-rental bans. Run your specific numbers before committing." },
+      { type: "cta", text: "Does an ADU add value to your home? Appraisal versus rental return", href: "/blog/does-an-adu-add-value-to-your-home" },
       { type: "cta", text: "Estimate your ADU build cost first", href: "/" },
     ],
   },
