@@ -1,3 +1,9 @@
+## 2026-12-16: Rockville ADU guide (content refresh)
+
+- **Why.** The weekly lifecycle pass gave `/maryland/rockville` a REFRESH verdict (11 impressions, position 8.1 over 90 days). The page said the city had no verified ordinance summary and was `noindex`.
+- **What changed.** A sourced Rockville guide is added to `lib/city-guides.ts`, citing the city Accessory Buildings and Dwellings page: one ADU per lot, attached and detached conditions, owner occupancy and common ownership, parking, and permit and rental-license steps. Because a guide record is what makes a city page indexable, the page now carries an index robots tag and is in the sitemap.
+- **Tests.** Rockville-specific checks are added to `test/content.test.mts`. The city page size limit is left for the reader to confirm with zoning, since the city page and later amendments may differ.
+
 ## 2026-12-11: Links and keyword sweep
 
 - State pages now list their own ADU guides plus five national guides, and every guide links to its state page and matching cost-by-type pages (`lib/post-links.ts`). `adu-vs-jadu` rewritten with a definition, comparison table and FAQ for the JADU queries Search Console shows. Plan and consolidation proposals: `docs/seo_geo_content_plan.md`, `docs/link-keyword-sweep-2026-12-11.md`.

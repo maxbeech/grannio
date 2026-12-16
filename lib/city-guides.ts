@@ -28,6 +28,23 @@ export const CITY_GUIDES: readonly CityGuide[] = [
     ],
   },
   {
+    stateSlug: "maryland",
+    citySlug: "rockville",
+    sourceTitle: "City of Rockville, Accessory Buildings and Dwellings",
+    sourceUrl: "https://www.rockvillemd.gov/2345/Accessory-Buildings-and-Dwellings",
+    reviewedAt: "2026-12-16",
+    summary:
+      "Rockville allows ADUs on lots with a single-unit detached home, provided the unit meets the city's conditions and is permitted through the city's permitting process before it is built or rented.",
+    facts: [
+      "Only one ADU is permitted on a lot, and it must be accessory to the single-unit detached home on the same lot.",
+      "An attached ADU, such as a basement conversion or an addition, may be up to 75% of the main home's floor area. A basement ADU may occupy the entire basement. A separate entrance must be on the side or rear of the house, and changes must follow neighborhood design guidelines.",
+      "A detached ADU must be built on a foundation in the rear yard and meet the city's accessory building rules. The city's regulations page gives a 600 sq ft detached limit where the main home is at least 800 sq ft; confirm the current size limit with city zoning before design.",
+      "The owner must live in either the main home or the ADU for at least six months a year, and the ADU and the main dwelling must remain under common ownership.",
+      "ADUs are not required to provide parking spaces.",
+      "All ADUs, existing and proposed, must be permitted. A Building ADU Permit Application is required to build, and a Rental ADU License Application is required to rent; each property may hold one rental license.",
+    ],
+  },
+  {
     stateSlug: "georgia",
     citySlug: "augusta",
     sourceTitle: "Augusta-Richmond County zoning ordinance, Article 3",

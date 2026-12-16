@@ -73,6 +73,12 @@ for (const guide of CITY_GUIDES) {
   check(`${guide.stateSlug}/${guide.citySlug}: is indexable`, isCityIndexable(guide.stateSlug, guide.citySlug));
   check(`${guide.stateSlug}/${guide.citySlug}: guide resolves`, getCityGuide(guide.stateSlug, guide.citySlug) === guide);
 }
+// Rockville record: the page is only indexable because this source-backed guide exists.
+{
+  const rockville = getCityGuide("maryland", "rockville");
+  check("maryland/rockville: guide exists and cites the city regulations page", rockville?.sourceUrl === "https://www.rockvillemd.gov/2345/Accessory-Buildings-and-Dwellings", String(rockville?.sourceUrl));
+  check("maryland/rockville: page is indexable and in the sitemap", isCityIndexable("maryland", "rockville") && getIndexableSitemapEntries().some((e) => e.url === "https://www.grannio.com/maryland/rockville"));
+}
 const sitemapEntries = getIndexableSitemapEntries();
 const sitemapUrls = sitemapEntries.map((entry) => entry.url);
 check("sitemap contains only canonical www URLs", sitemapUrls.every((url) => url.startsWith(`${site.url}/`) || url === site.url));
