@@ -1,3 +1,7 @@
+## 2026-12-25: Sentry noise
+
+- The in-app browser bridge rejection (`Object Not Found Matching Id`) is no longer filed. The rules live in `lib/sentry-client-noise.ts`, the copy every product shares (canonical source in `_services`).
+
 ## 2026-12-11: Links and keyword sweep
 
 - State pages now list their own ADU guides plus five national guides, and every guide links to its state page and matching cost-by-type pages (`lib/post-links.ts`). `adu-vs-jadu` rewritten with a definition, comparison table and FAQ for the JADU queries Search Console shows. Plan and consolidation proposals: `docs/seo_geo_content_plan.md`, `docs/link-keyword-sweep-2026-12-11.md`.
