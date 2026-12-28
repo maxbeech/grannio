@@ -1955,3 +1955,106 @@ const DEC_08_2026_POSTS: Post[] = [
   },
 ];
 POSTS.push(...DEC_08_2026_POSTS);
+
+// Week of 2026-12-28: a property-first ADU feasibility guide, with a worked
+// San Francisco estimate from Grannio's own cost engine.
+const DEC_28_2026_POSTS: Post[] = [
+  {
+    slug: "adu-feasibility-guide",
+    image: "/blog/adu-setback-requirements.jpg",
+    imageAlt: "Homeowner comparing an ADU site plan and a project budget",
+    title: "ADU Feasibility: Check the Lot, Rules and Budget Before You Design",
+    description:
+      "A practical ADU feasibility check for your property: screen the space, setbacks, access, utilities and local rules, then price a real example with Grannio's cost engine.",
+    keyword: "adu feasibility",
+    supportingKeywords: [
+      "adu feasibility study",
+      "adu feasibility calculator",
+      "adu site feasibility",
+      "adu lot requirements",
+      "adu setbacks",
+      "adu zoning",
+      "adu utility connections",
+      "adu construction cost estimate",
+    ],
+    category: "Academy",
+    date: "2026-12-28",
+    readingMinutes: 8,
+    sources: [
+      {
+        name: "California HCD, ADU Handbook (updated March 2026)",
+        href: "https://www.hcd.ca.gov/building-standards/adu/handbook",
+        note: "Current state guidance on California ADU law, including size, setbacks and site-specific exceptions. Confirm the live handbook and your local rules before design.",
+      },
+      {
+        name: "San Francisco DBI, ADU Design & Permitting Resource Sheet",
+        href: "https://www.sf.gov/file/adu-design-permitting-resource-sheet",
+        note: "A local example of the practical design, fire access, utility and permit checks that sit beyond a state-level screening result.",
+      },
+      {
+        name: "American Planning Association, Accessory Dwelling Units",
+        href: "https://planning.org/knowledgebase/accessorydwellings/",
+        note: "Overview of common local ADU standards and planning considerations across communities.",
+      },
+    ],
+    blocks: [
+      { type: "p", text: "ADU feasibility is the early check that answers a useful question: is there a plausible unit, route to approval and budget on this property? It is not a permit decision or a contractor quote. Start with the lot and the local rules, then test the cost of a unit that could fit. Grannio can make that first pass concrete: its feasibility screen flags state-level rules and rough lot coverage, while its cost engine adjusts a planning range for the state and selected city. A homeowner in San Francisco can use those two outputs to see why a 500 sq ft detached idea may look possible on paper and still need careful site and utility checks before design money is spent." },
+      { type: "h2", text: "What an ADU feasibility check should answer" },
+      { type: "p", text: "A feasibility study is a sequence of questions, not a single yes-or-no switch. First, can the property host the type of unit you have in mind? Next, what objective local standards apply to its size, setbacks, height, lot coverage, access and parking? Then, can a designer and builder connect the unit to water, sewer, power and safe access without making the project uneconomic? Finally, does the likely project cost make sense for the way you plan to use it?" },
+      { type: "p", text: "Those questions belong to different people and evidence. A state rule summary can orient you; the planning department interprets the current local code; a survey shows the real boundary and grade; utility providers explain connection conditions; and a designer or engineer checks whether the proposed building can meet building and fire codes. An online ADU feasibility calculator can help organise the first questions and estimate cost, but it cannot inspect a parcel or promise approval." },
+      { type: "h2", text: "Start with the site, not a floor plan" },
+      { type: "p", text: "Sketch the existing house, garage, drive, trees, slopes and the open space you actually use. Add the property lines from a reliable survey if one is available. A detached ADU needs a buildable footprint and a route for people and construction access. A garage conversion may save the cost of a new shell, but the existing structure still needs to work for a dwelling: ceiling height, exits, moisture, structure and utility routes can change the answer." },
+      { type: "p", text: "Measure the lot and proposed footprint as a first filter. Grannio's state-level screen treats a detached unit's floor area as an approximate ground-floor footprint and compares it with lot area. That is a deliberately simple indicator. On a 5,000 sq ft lot, a 500 sq ft footprint is 10% of the lot. This tells you the proposal is not consuming most of the parcel by area; it does not tell you that a 500 sq ft rectangle fits between the real setbacks, trees, easements, existing buildings or fire access route." },
+      { type: "h2", text: "Check the rules that can move the buildable area" },
+      { type: "p", text: "Look up the current rules for the exact city and parcel. A statewide ADU law can set a baseline, while local standards and safety requirements still shape where a unit can go. Check allowed ADU type, size, height, side and rear setbacks, front-yard treatment, lot coverage, open space, parking, fire access and any historic or coastal overlay. A rule that sounds generous in a summary may still leave a specific design with a narrow buildable envelope." },
+      { type: "p", text: "California HCD's March 2026 handbook is a useful current starting point for California projects, but it is not a parcel determination. It describes different rules for different ADU paths and notes that local coastal programmes can affect setbacks. In San Francisco, the Department of Building Inspection's design and permitting sheet adds details about exits, fire rescue access, building code, and utility arrangements. That local guide is a good reminder that a zoning screen and a safe, approvable plan are not the same check." },
+      { type: "ul", items: [
+        "Ask planning which ADU route applies to the property and whether overlays or prior permits change it.",
+        "Confirm the dimensions from a survey instead of measuring from an online map or fence line.",
+        "Check access for occupants, firefighters, construction equipment and any required exits.",
+        "Ask utility providers whether the existing service can support the new unit and what a connection entails.",
+        "Keep written answers and the code section or city page behind each assumption in your feasibility notes.",
+      ]},
+      { type: "cta", text: "Check whether an ADU may fit your property", href: "/blog/can-i-build-an-adu-on-my-property" },
+      { type: "h2", text: "Price the shape you might actually build" },
+      { type: "p", text: "Once there is a plausible unit type and size, estimate cost. Detached construction, an attached addition, a garage conversion, a prefab unit and a JADU use different national baselines because they require different amounts of new structure and site work. A regional adjustment then changes the range. The estimate is most useful when you treat it as an early budget band, not a bid: the actual site, design, finish level, contractor and utility scope can move the final number." },
+      { type: "p", text: "Here is a worked example from Grannio's own cost engine. Consider a 500 sq ft detached ADU in San Francisco. The engine uses a California state index of 1.25 and a San Francisco city multiplier of 1.18, giving a combined index of 1.475. It starts with the detached national baseline of $220 to $360 per sq ft. After the regional adjustment and the engine's rounding, the displayed planning range is about $325 to $531 per sq ft." },
+      { type: "table", caption: "Grannio cost engine output for a 500 sq ft detached ADU in San Francisco (planning estimate)", headers: ["Output", "Estimate"], rows: [
+        ["Combined state and city cost index", "1.475"],
+        ["Adjusted cost per sq ft", "$325 to $531"],
+        ["Turnkey range", "$162,500 to $265,500"],
+        ["Midpoint", "$214,000"],
+        ["Midpoint soft-cost share (18% model share)", "about $38,500"],
+        ["Midpoint site-work share (14% model share)", "about $30,000"],
+      ]},
+      { type: "p", text: "The table is the product's calculation, not a quote from a San Francisco contractor. The range says that location and construction type materially change the planning budget; the split also makes visible that design, permits and fees are already represented in the turnkey estimate, alongside site work. A sloped site, long utility trench, difficult access, demolition, unusual foundation or code upgrade could make an actual proposal differ. The engine does not inspect those conditions, so do not add or subtract a guessed amount and call it a revised quote." },
+      { type: "h2", text: "Read the result as a decision aid" },
+      { type: "p", text: "Suppose the San Francisco homeowner has a 5,000 sq ft lot and is considering that 500 sq ft detached unit. The rough footprint ratio is 10%, and the engine's midpoint is $214,000. Those facts help frame the next conversation: is there a surveyed area where the unit could sit, and does a project in this broad cost band fit the household's available cash or financing? The 10% ratio does not prove the location complies with setbacks, and the $214,000 midpoint does not establish what a builder will charge." },
+      { type: "p", text: "This is also where a conversion or smaller unit deserves a side-by-side check. A garage conversion reuses more of the shell, and a JADU is created within the existing home, so their cost baselines are lower. They also solve a different space and privacy problem. Compare realistic options using the same location and a clear size, then take the promising option to planning and a qualified designer. Do not compare a low-cost conversion figure with a detached estimate and assume the two deliver the same home." },
+      { type: "cta", text: "Compare ADU costs by type and state", href: "/blog/adu-cost-calculator" },
+      { type: "h2", text: "What an online screen cannot settle" },
+      { type: "p", text: "Grannio's feasibility output is an initial screen. It uses state-level rule data and a rough lot-coverage calculation; it does not read an address, pull a parcel map, identify an easement, determine soil conditions, contact a utility, or review a city's current permit file. If a state has no statewide ADU law in the product data, the screen can tell you that rules are local, but it cannot substitute for the local code. Treat a likely or maybe result as a prompt for the next check, not a guarantee." },
+      { type: "p", text: "The largest cost uncertainty often comes from the site rather than the room layout. Existing sewer capacity, the distance to a connection, electrical service, grading and retaining walls can be expensive to resolve. Existing structures can hide foundation or framing problems. A professional who can review the site and plans is the right person to price that scope. The city is the right source for approval requirements, and the utility provider is the right source for its connection conditions." },
+      { type: "cta", text: "Review the ADU permit process before filing", href: "/blog/adu-permit-process" },
+      { type: "h2", text: "A practical next-step checklist" },
+      { type: "ul", items: [
+        "Write down the proposed use, ADU type and target size. A rental, family suite and home office conversion may lead to different choices.",
+        "Collect a survey, existing plans, permit history and any utility information you already have.",
+        "Check the current city rules for zoning, setbacks, height, access, parking and overlays.",
+        "Run the same size and type through a localised cost estimate, then compare one realistic alternative.",
+        "Ask planning and utility providers the unresolved questions; keep their answers with your assumptions.",
+        "Have a designer, engineer or builder walk the property before treating the concept as feasible or the budget as firm.",
+      ]},
+      { type: "p", text: "A good feasibility pass does not remove uncertainty. It sorts uncertainty into the questions you can answer now, the ones the city or utility must answer, and the ones that need a site professional. That makes the next design conversation more productive and helps you avoid spending on a plan that has no plausible place or budget." },
+      { type: "cta", text: "Estimate a garage conversion as an alternative", href: "/blog/garage-to-adu-conversion-cost" },
+    ],
+    faq: [
+      { q: "What does ADU feasibility mean?", a: "It is an early check of whether an ADU may fit a property, comply with applicable rules, connect to services and fit a plausible budget. It is not a permit approval or contractor quote." },
+      { q: "Can an ADU feasibility calculator tell me if my property qualifies?", a: "It can screen the information it has, such as state rules, unit type, size and rough lot coverage. It cannot inspect a parcel, verify local code or promise approval. Confirm the result with the local planning and building departments." },
+      { q: "What should an ADU feasibility study include?", a: "At minimum, identify the proposed unit, property dimensions, zoning and overlays, setbacks, access, parking, utility connections, permit history and an early cost range. A survey and professional site review improve the answer." },
+      { q: "How much does an ADU feasibility study cost?", a: "There is no single price: a desk review, survey, design concept and engineering review are different scopes. Ask professionals what their fee covers, and use an online estimate only for early budgeting." },
+      { q: "Does a likely feasibility result mean the city will approve my ADU?", a: "No. A screening result is informational. The city reviews a complete application against current local, state, building and fire requirements, and site conditions can change the design." },
+    ],
+  },
+];
+POSTS.push(...DEC_28_2026_POSTS);
