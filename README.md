@@ -31,7 +31,8 @@ The sitemap deliberately includes only pages with enough independent, verified m
 search. State pages with a published statewide standard are eligible; city pages require a
 record in `lib/city-guides.ts` with an official municipal source. Other calculator routes stay
 available for visitors but use `noindex` until their local rules have been researched. This avoids
-asking Google to index thin, scaled location variations.
+asking Google to index thin, scaled location variations. Location navigation links only to indexable
+state and city pages; the calculator continues to cover all locations.
 
 ### Editorial collection
 

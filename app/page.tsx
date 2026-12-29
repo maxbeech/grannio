@@ -1,3 +1,4 @@
+import { isStateIndexable } from "@/lib/indexability";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Calculator from "@/components/Calculator";
@@ -118,7 +119,7 @@ export default function Home() {
       <section>
         <h2 className="text-center text-2xl font-bold text-slate-900">ADU rules by state</h2>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          {STATES.map((s) => (
+          {STATES.filter(isStateIndexable).map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} className={`rounded-full px-3 py-1.5 text-sm ring-1 transition ${
               s.rules.statewideLaw ? "bg-emerald-50 text-emerald-800 ring-emerald-200 hover:bg-emerald-100" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"
             }`}>

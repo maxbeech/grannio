@@ -1,3 +1,7 @@
+# 2026-12-29
+
+- Remove navigation links to deliberately noindexed location pages while retaining calculator coverage.
+
 ## 2026-12-25: Sentry noise
 
 - The in-app browser bridge rejection (`Object Not Found Matching Id`) is no longer filed. The rules live in `lib/sentry-client-noise.ts`, the copy every product shares (canonical source in `_services`).

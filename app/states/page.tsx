@@ -3,6 +3,7 @@ import Link from "next/link";
 import { STATES } from "@/lib/states";
 import { estimateCost, formatUSD } from "@/lib/cost";
 import { site } from "@/lib/site";
+import { isStateIndexable } from "@/lib/indexability";
 
 // ISR: prerendered at build and revalidated weekly (604800s) — keeps pages on
 // the ISR cache while staying fresh if data changes.
@@ -15,19 +16,19 @@ export const metadata: Metadata = {
 };
 
 export default function StatesIndex() {
-  const withLaw = STATES.filter((s) => s.rules.statewideLaw);
-  const local = STATES.filter((s) => !s.rules.statewideLaw);
+  const withLaw = STATES.filter(isStateIndexable);
+  const local = STATES.filter((s) => !isStateIndexable(s));
 
   function Card({ slug, name, statewide }: { slug: string; name: string; statewide: boolean }) {
     const c = estimateCost({ stateSlug: slug, aduType: "detached", sqft: 700 });
     return (
-      <Link href={`/${slug}`} className="block rounded-xl border border-slate-200 bg-white p-4 transition hover:border-emerald-400 hover:shadow-sm">
+      <div className="block rounded-xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between">
-          <span className="font-semibold text-slate-900">{name}</span>
+          {statewide ? <Link href={`/${slug}`} className="font-semibold text-slate-900 hover:underline">{name}</Link> : <span className="font-semibold text-slate-900">{name}</span>}
           {statewide && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Statewide law</span>}
         </div>
         <p className="mt-1 text-sm text-slate-500">700 sq ft ADU ≈ {formatUSD(c.low)}–{formatUSD(c.high)}</p>
-      </Link>
+      </div>
     );
   }
 

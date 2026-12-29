@@ -1,3 +1,4 @@
+import { isStateIndexable } from "@/lib/indexability";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -66,7 +67,7 @@ export default async function CostTypePage({ params }: Props) {
             <tbody className="divide-y divide-slate-100">
               {rows.map(({ s, c }) => (
                 <tr key={s.slug} className="bg-white">
-                  <td className="px-4 py-3"><Link href={`/${s.slug}`} className="font-medium text-emerald-700 hover:underline">{s.name}</Link></td>
+                  <td className="px-4 py-3">{isStateIndexable(s) ? <Link href={`/${s.slug}`} className="font-medium text-emerald-700 hover:underline">{s.name}</Link> : s.name}</td>
                   <td className="px-4 py-3 text-slate-900">{formatUSD(c.low)}–{formatUSD(c.high)}</td>
                   <td className="px-4 py-3 text-slate-600">{formatUSD(c.perSqftLow)}–{formatUSD(c.perSqftHigh)}</td>
                 </tr>

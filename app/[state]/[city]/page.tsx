@@ -8,7 +8,7 @@ import { estimateCost, formatUSD, cityCostMultiplier } from "@/lib/cost";
 import { cityMetaTitle, cityMetaDescription, breadcrumbLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getCityGuide } from "@/lib/city-guides";
-import { isCityIndexable } from "@/lib/indexability";
+import { isCityIndexable, isStateIndexable } from "@/lib/indexability";
 
 // ISR: prerendered at build and revalidated weekly (604800s) — keeps pages on
 // the ISR cache while staying fresh if data changes.
@@ -73,7 +73,7 @@ export default async function CityPage({ params }: Props) {
 
       <nav className="text-sm text-slate-500">
         <Link href="/" className="hover:text-slate-900">Home</Link> <span className="px-1">/</span>
-        <Link href={`/${s.slug}`} className="hover:text-slate-900">{s.name}</Link> <span className="px-1">/</span>
+        {isStateIndexable(s) ? <Link href={`/${s.slug}`} className="hover:text-slate-900">{s.name}</Link> : <span>{s.name}</span>} <span className="px-1">/</span>
         <span className="text-slate-700">{cityName}</span>
       </nav>
 
@@ -138,7 +138,7 @@ export default async function CityPage({ params }: Props) {
       <section>
         <h3 className="text-lg font-semibold text-slate-900">Other {s.name} cities</h3>
         <div className="mt-3 flex flex-wrap gap-2">
-          {s.cities.filter((c) => c !== cityName).slice(0, 12).map((c) => (
+          {s.cities.filter((c) => c !== cityName && isCityIndexable(s.slug, citySlug(c))).slice(0, 12).map((c) => (
             <Link key={c} href={`/${s.slug}/${citySlug(c)}`} className="rounded-full bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{c}</Link>
           ))}
         </div>

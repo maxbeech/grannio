@@ -8,7 +8,7 @@ import { STATES, getState, citySlug } from "@/lib/states";
 import { estimateCost, formatUSD, ADU_TYPES } from "@/lib/cost";
 import { stateMetaTitle, stateMetaDescription, breadcrumbLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { isStateIndexable } from "@/lib/indexability";
+import { isCityIndexable, isStateIndexable } from "@/lib/indexability";
 
 // ISR: prerendered at build and revalidated weekly (604800s) — keeps pages on
 // the ISR cache while staying fresh if data changes.
@@ -138,11 +138,11 @@ export default async function StatePage({ params }: Props) {
         <FinancingSection />
       </section>
 
-      {s.cities.length > 0 && (
+      {s.cities.some((c) => isCityIndexable(s.slug, citySlug(c))) && (
         <section>
           <h2 className="text-2xl font-bold text-slate-900">ADU rules by city in {s.name}</h2>
           <div className="mt-4 flex flex-wrap gap-2">
-            {s.cities.map((c) => (
+            {s.cities.filter((c) => isCityIndexable(s.slug, citySlug(c))).map((c) => (
               <Link key={c} href={`/${s.slug}/${citySlug(c)}`} className="rounded-full bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
                 {c} ADU rules
               </Link>
